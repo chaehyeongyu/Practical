@@ -30,6 +30,7 @@ def format_orders(orders_df: pd.DataFrame, sku_df: pd.DataFrame) -> pd.DataFrame
     orders_df['Batch Service Rate'] = orders_df['Demand'] / (orders_df['Batches'] * orders_df['Lot Size'])
     # Sort by Year and Month
     orders_df = orders_df.sort_values(['Year', 'Month']).reset_index(drop=True)
+    orders_df["Period"] = orders_df["Year"].astype(str) + "-" + orders_df["Month"].astype(str)
 
     return orders_df
 
